@@ -1,0 +1,81 @@
+DriveBridge — requirements and delivery ledger
+Version: 0.4.4
+Base archive: user-supplied DriveBridge 0.4.0; preserves independent application identity.
+Build status: NOT VERIFIED (no Android SDK/Gradle build environment available in this session).
+
+IMPLEMENTED IN 0.4.0 / RETAINED
+- Independent Android project and application ID (ir.drivebridge.app).
+- Android Storage Access Framework selection of source and destination trees; persisted URI permission attempt.
+- Source folder listing, multi-selection, recursive copy, streaming transfer, progress and cancellation.
+- Safe unique-name collision handling by default; configurable replace/skip for copy.
+- Basic copied-file length comparison.
+- Optional USB host declaration and attach/detach broadcasts; USB detection is never a prerequisite for browsing or transfer.
+- USB device enumeration and optional diagnostic panel. Physical connector type, negotiated speed and electrical power are not claimed when Android does not report them.
+- 1 MiB streaming buffer.
+- Preserve successfully copied siblings if a later folder child fails.
+- Folder navigation stack, bounded recursive search, hidden-file visibility and refresh.
+
+IMPLEMENTED IN 0.4.1 SOURCE (RETAINED)
+- Very pale pink main/list surfaces.
+- Subtle burnt-brown button outline and full-surface pale-yellow pressed feedback.
+- Toolbar buttons are 80dp x 45dp, parallel with minimal margins; horizontal scrolling keeps controls available on narrow screens.
+- Pale-red Delete button.
+- List and two-column grid modes.
+- Common file-type glyphs and cached raster image thumbnails (8 MiB LRU cache).
+- Automatic waiting/retry polling every 2.5 seconds when persisted SAF source/destination trees become unavailable during transfer; USB detach does not automatically cancel the operation.
+
+ADDED IN 0.4.2 SOURCE (NOT BUILD-VERIFIED)
+- Configurable file-age grouping in list and grid views: user chooses a minute interval (including 0 to disable); files are grouped into chronological age ranges with unknown timestamps separated. Uses provider-reported last-modified time because SAF does not reliably expose original creation time.
+- Safe Move action: copy to destination using a non-overwriting unique name, recursively compare folder contents and file lengths, and delete the source only after destination verification succeeds. If verification or source deletion fails, the source is not intentionally deleted before verification; when deletion itself fails, both copies remain.
+- Destination conflicts during Move are avoided by unique naming; user receives an explicit explanation/confirmation before Move starts.
+- File sizes are displayed in list and grid views.
+- Recent files view (up to 100 files discovered recursively) sorted by modification time.
+- Small orange dot beside Recent indicator with blinking animation.
+- File category filters: pictures, videos, music, documents, archives, APKs, files >=100 MiB, and folders.
+- Favorites: add selected items and browse saved favorites while the source tree remains accessible.
+- Top tool row is horizontally scrollable so all controls remain reachable on narrow screens.
+
+
+ADDED IN 0.4.4 SOURCE (NOT BUILD-VERIFIED)
+- Sort By menu: name, date (provider last-modified fallback), size, type, custom Tag, and Maker Tag.
+- Tag filtering: folder/type categories, maker known/unknown, recent/older date, Parts, and user-defined tags.
+- Per-file/folder local tags; use `Parts` for parts and `maker:<name>` for a manually assigned manufacturer.
+- Per-folder persistent color and small icon selection, stored locally by SAF document URI.
+- Android generic SAF does not reliably expose true file creation date or manufacturer. Date functions explicitly fall back to provider last-modified time; maker filtering depends on manually assigned Maker Tag.
+
+PARTIAL / NEEDS REAL DEVICE TESTING
+- Automatic reconnect depends on Android's SAF provider restoring the same persisted tree URI; some devices/providers may require reselecting the drive.
+- A disconnected folder transfer can leave an incomplete destination folder; retry may create a uniquely named second partial folder. Durable resume journal is not implemented.
+- Move uses recursive name/type/length verification, not cryptographic checksums. It needs real-device testing with nested folders and disconnects.
+- If Android/provider refuses deletion after verified Move, both source and destination are retained and an error is reported.
+- Thumbnails cover common raster image formats only; other formats show file-type glyphs.
+- Category/recent/favorites scans are bounded but need performance testing on very large drives. Favorites are URI-based and may become stale if a provider changes its document URIs.
+- Grid/list rendering and thumbnail cache memory behavior need testing with large directories.
+- System fonts are currently used; bundled multilingual font files have not been added.
+- Transfer throughput and FAT32/exFAT/NTFS access depend on Android/provider/device support.
+
+NOT IMPLEMENTED — PRESERVED AS EXPLICIT NEXT WORK
+- Durable resumable partial-file transfer with byte offset and persistent journal.
+- True dual-pane browsing.
+- Draggable independent folder-card resize handle in grid view.
+- ZIP create/extract/preview tools.
+- Storage usage analysis (used/free, per-folder and per-type totals, largest items).
+- Recycle Bin / recoverable deletion workflow.
+- Transfer Center with persistent queue, pause/resume and operation history.
+- Advanced previews/covers for PDF, office documents, video and additional file formats.
+- Bundled multilingual fonts for Persian/Arabic, Latin, Chinese and Thai, with combined size <=3 MiB.
+- Source-code/project detection and recent-change indicators beyond the general Recent view.
+- Batch rename and duplicate detection.
+- Background transfer after app is closed.
+- Network transfer and APK-specific management are lower priority and not included in this update.
+
+EXPLICIT EXCLUSIONS / SAFETY RULES
+- No audio player, audio controls or audio settings; audio is only a file category/type.
+- No Cloudflare or InWorking dependency; DriveBridge remains independent.
+- USB protocol/connector/speed/power detection is optional diagnostics only and must never block storage selection or transfer.
+- Never delete a Move source before destination verification succeeds.
+- Preserve names and folder hierarchy; destination conflict must not silently overwrite during Move.
+- Prefer project folder depth <=3 levels where valid Android/Gradle structure permits; valid build structure takes precedence.
+
+RELEASE GATE
+Do not call this release-ready until assembleDebug succeeds and the app is tested on the user's Android phone with a real OTG adapter and external drive: small/large files, nested folders, destination conflicts, Move verification, disconnect/reconnect, and destination integrity.
