@@ -1,8 +1,0 @@
-DriveBridge 0.4.7
-
-- Changed Last Project: it now scans the selected source for project folders and opens the newest detectable project folder instead of opening the source root.
-- Added project-root recognition for common Android/Gradle, Maven, Node/web, Python, Rust, Go, C/C++ and repository structures.
-- Search runs off the UI thread and is bounded to 5,000 directories and 12 levels.
-- Uses best-available last-modified metadata as a creation/change-time estimate; SAF providers may not expose reliable directory timestamps.
-- Updated REQUIREMENTS.txt.
-- Build not verified; run assembleDebug and test with the actual storage provider/device.
