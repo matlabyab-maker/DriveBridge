@@ -1,0 +1,16 @@
+DriveBridge 0.4.16
+==================
+
+Folder navigation performance update.
+
+- Dedicated navigation executor, isolated from file transfer work.
+- 64-entry folder listing cache; cached content is rendered immediately.
+- Stale navigation responses are ignored after the user changes folders.
+- Removed automatic recursive child-folder scans used only for decorative folder glyphs.
+- Reduced SAF metadata calls while rendering four-column grid cards.
+- Refresh explicitly invalidates the current folder cache.
+- Preserved four-column grid, list mode, existing operations and app identity.
+
+Validation:
+- Source changes and ZIP archive integrity checked.
+- Android Gradle build and on-device performance tests are not yet verified.

@@ -1,0 +1,43 @@
+DriveBridge 0.4.15 — Requirements and delivery ledger
+
+IMPLEMENTED IN THIS SOURCE PACKAGE
+1. Preserve the existing DriveBridge 0.4.14 project identity, application ID, existing main screen, toolbars, file browsing, transfer actions, USB status, access manager, and storage-capacity card.
+2. On first launch, when no source tree has been authorized, open Android's Storage Access Framework folder picker and request the primary internal-storage root as its initial location where supported.
+3. The user explicitly confirms the storage permission in Android; the app does not silently grant access.
+4. Persist the selected source tree, destination tree, and last browsed folder URI in app preferences.
+5. On later launches, restore the previously selected source and last browsed folder when the persisted Android URI permission is still valid.
+6. Grid View is the default and uses exactly four columns on every screen width.
+7. Keep List View available as an alternative.
+8. Version updated to 0.4.15 / versionCode 15.
+9. Update README, changelog, and requirements ledger.
+
+NOT IMPLEMENTED / PLATFORM LIMITATIONS
+1. Android may ignore the requested initial folder URI or prevent selection of the internal-storage volume root. If so, the user must choose the broadest internal-storage folder permitted by the system picker.
+2. The app does not bypass SAF or Android storage restrictions and does not silently grant broad file access.
+3. If the user revokes persisted SAF access in Android settings, automatic permission repair is not implemented; the user must select the source folder again.
+4. No direct source-code files from GPL-licensed third-party file managers were copied into this iteration. Their architecture is being evaluated separately to avoid unreviewed license obligations. The current iteration is based on the user's DriveBridge source archive.
+5. The proposed durable Room transfer queue, standalone transfer engine, foreground transfer service, verified move/delete semantics, and robust reconnect/resume architecture are not claimed as implemented by this iteration.
+
+PARTIAL / NEEDS TESTING
+1. First-launch initial location behavior depends on the device's DocumentsUI/provider implementation.
+2. Verify whether the target Android device allows selecting the internal-storage root; otherwise select an allowed folder.
+3. Verify persisted source/destination permissions after force-stop, reboot, app update, and Android permission revocation.
+4. Verify that the last opened nested folder is restored after app restart.
+5. Verify four-column card sizing and text readability on narrow phones, landscape, and tablets.
+6. Verify Grid View / List View switching and existing file selection/open behavior.
+7. Verify all existing transfer, USB/OTG, and Android Access Manager functions on the actual device.
+8. Gradle assembleDebug was not run in this environment because no Gradle executable or configured Android SDK was available. No APK or successful compilation is claimed.
+
+CHANGED FILES
+- app/src/main/java/ir/drivebridge/app/MainActivity.kt
+- app/build.gradle.kts
+- README.md
+- docs/REQUIREMENTS.md
+- docs/REQUIREMENTS_0.4.15.txt (this file)
+- docs/changelog/CHANGELOG_0.4.15.txt
+
+DELETED FILES
+- None.
+
+PROJECT STRUCTURE
+- No folder-depth or package-layout changes.

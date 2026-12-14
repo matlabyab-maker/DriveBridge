@@ -1,0 +1,10 @@
+DriveBridge 0.4.13 - Startup recovery and crash diagnostics
+
+- Wrapped startup initialization in a guarded recovery path.
+- Writes startup failures to the app-private `drivebridge-startup-error.txt`.
+- Installs a default uncaught-exception handler that records fatal stack traces
+  to `drivebridge-crash.txt` before delegating to Android's normal handler.
+- Displays a simple recovery screen if startup initialization throws.
+- This is diagnostic/recovery instrumentation, not proof that the original
+  crash cause is fixed. The exact crash log is still needed if the issue persists.
+- Gradle build and device launch have not been run in this environment.
