@@ -1,7 +1,0 @@
-DriveBridge 0.4.6
-
-- Added dedicated glyphs and pale green backgrounds for likely system/configuration and hidden files.
-- Added automatic folder glyph selection based on the most common recognized immediate child-file category.
-- Preserved manually selected folder icons as overrides.
-- Converted visible action-button and dialog action-button labels to English, including “Last Project” and “Last Modified”.
-- Build and real-device behavior remain unverified.
