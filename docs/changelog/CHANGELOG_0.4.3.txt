@@ -1,0 +1,8 @@
+DriveBridge 0.4.3
+
+- Added configurable age-based grouping for files in list and grid views.
+- User chooses the grouping interval in minutes; zero disables grouping.
+- Unknown provider timestamps are placed in a separate group.
+- Uses last-modified timestamps where creation timestamps are not exposed by Android storage providers.
+- Preserved existing copy/move, categories, favorites, recent files, and USB/OTG selection behavior.
+- Android build and real-device behavior still require verification.

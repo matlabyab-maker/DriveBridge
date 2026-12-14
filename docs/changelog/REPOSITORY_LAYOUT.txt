@@ -1,0 +1,11 @@
+# Repository organization update (after 0.4.9)
+
+- Kept the standard Android Gradle module layout: `app/src/main/java` and `app/src/main/res`.
+- Kept root Gradle configuration files at repository root.
+- Kept GitHub Actions workflow under `.github/workflows/`.
+- Moved versioned change logs into `docs/changelog/`.
+- Moved the requirements/delivery ledger to `docs/REQUIREMENTS.md`.
+- Added `.gitignore` for build outputs, local IDE state and signing secrets.
+- Updated README with repository map and build instructions.
+- No application behavior, permissions or feature code was changed.
+- Gradle build and device tests remain unverified.
