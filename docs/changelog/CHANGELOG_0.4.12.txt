@@ -1,8 +1,0 @@
-DriveBridge 0.4.12 - Startup crash fix
-
-- Fixed a confirmed startup crash in `refreshLabels()`.
-- The full-screen layout removed the old source/destination TextViews, but the
-  method still dereferenced their uninitialized `lateinit` properties.
-- `refreshLabels()` now safely updates the visible compact path/status label.
-- Source and destination names are shown in English.
-- APK execution and Gradle build still need confirmation in CI/device testing.

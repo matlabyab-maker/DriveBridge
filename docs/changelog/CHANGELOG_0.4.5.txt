@@ -1,9 +1,0 @@
-DriveBridge 0.4.5
-
-UI update
-- Added fixed “آخرین پروژه” and “آخرین تغییر” buttons side by side at the right edge of the bottom toolbar.
-- Kept the existing bottom toolbar actions available in a horizontally scrollable area to the left.
-- “آخرین پروژه” returns to the selected source root.
-- “آخرین تغییر” opens the recent-files view.
-
-Build status: NOT VERIFIED in this environment.

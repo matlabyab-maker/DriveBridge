@@ -1,8 +1,0 @@
-DriveBridge 0.4.11 - Kotlin compilation fix
-
-- Fixed unresolved `ScrollView.LayoutParams` reference in MainActivity.kt.
-- Added the FrameLayout import and now use FrameLayout.LayoutParams for the
-  ScrollView's single child, matching ScrollView's parent layout type.
-- No intended UI behavior or layout dimensions changed.
-- ZIP integrity is checked; Gradle compilation still requires a GitHub Actions
-  run or Android SDK/Gradle environment.
