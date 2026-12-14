@@ -1,32 +1,92 @@
 # DriveBridge
 
-Standalone Android file-transfer manager. It is independent of InWorking and any other project.
+An Android file-management and transfer project built with Kotlin and Gradle.
 
-## Current first milestone
-- Choose source and destination using Android's Storage Access Framework (SAF).
-- Persist access grants when the provider supports it.
-- Browse the selected source folder.
-- Select individual entries or all entries.
-- Recursively copy folders and files using streaming I/O (256 KiB buffer).
-- Show byte progress and allow cooperative cancellation.
-- Avoid overwriting existing destination entries by generating a unique name.
-- Compare source and destination file lengths when the provider reports them.
+## Project status
 
-## Important compatibility note
-External drive formats are exposed to apps through Android's document-provider layer. Actual support for NTFS, exFAT, FAT32 and other formats depends on the Android version, device firmware, USB host support and the provider. This app does not directly mount or implement file systems. It uses the system's granted document access, which is the safest broad-compatibility starting point.
+- Application ID: `ir.drivebridge.app`
+- Current source version: `0.4.11`
+- Android namespace: `ir.drivebridge.app`
+- Minimum Android SDK: 23
+- Compile SDK: 35
+- Target SDK: 32
+- Java / Kotlin JVM target: 17
+- Android Gradle Plugin: 8.7.3
+- Kotlin Android plugin: 2.0.21
+- Gradle distribution: 8.9
+
+> Build status: **Not verified in this packaging step.** The project must be built with Android SDK and Gradle installed, then tested on a real Android device.
+
+## Open the project
+
+1. Download and extract this repository.
+2. Open the extracted `DriveBridge` folder in Android Studio (open the folder containing `settings.gradle.kts`).
+3. Allow Gradle sync to complete.
+4. Build using **Build > Make Project** or run `:app:assembleDebug`.
+
+The GitHub Actions workflow also builds the debug APK on every branch push and supports manual runs.
+
+## Repository layout
+
+```text
+DriveBridge/
+├── .github/
+│   └── workflows/
+│       └── android.yml
+├── app/
+│   ├── build.gradle.kts
+│   └── src/
+│       └── main/
+│           ├── AndroidManifest.xml
+│           ├── java/
+│           │   └── ir/drivebridge/app/
+│           │       └── MainActivity.kt
+│           └── res/
+│               └── values/
+│                   └── styles.xml
+├── docs/
+│   ├── changelog/
+│   │   ├── CHANGELOG_0.4.1.txt
+│   │   └── ...
+│   └── REQUIREMENTS.md
+├── gradle/
+│   └── wrapper/
+│       └── gradle-wrapper.properties
+├── .gitignore
+├── build.gradle.kts
+├── gradle.properties
+├── README.md
+└── settings.gradle.kts
+```
+
+## Main locations
+
+- `app/src/main/java/`: Kotlin/Java application source code.
+- `app/src/main/res/`: Android resources such as layouts, values, drawables and icons.
+- `app/src/main/AndroidManifest.xml`: application components, intent filters and permissions.
+- `app/build.gradle.kts`: Android app configuration, SDK levels, version and dependencies.
+- `build.gradle.kts`: root plugin versions.
+- `settings.gradle.kts`: project name, modules and repository configuration.
+- `gradle/wrapper/`: Gradle wrapper configuration.
+- `.github/workflows/`: GitHub Actions automation.
+- `docs/`: project requirements and version history.
 
 ## Build
-Open this folder in Android Studio (Giraffe or newer) and allow Gradle to sync. The project uses AGP 8.7.3, Gradle 8.9, Kotlin 2.0.21, JDK 17 and compile SDK 35.
 
-## USB compatibility additions
-- Monitors Android USB attach/detach events while the app is active.
-- Lists USB host devices visible through `UsbManager`, including descriptor version when exposed.
-- Notes whether a device exposes a USB mass-storage interface.
-- Selects a conservative I/O buffer based on the reported descriptor version (1 MiB for reported USB 3.x, 512 KiB for reported USB 2.x, otherwise 256 KiB). This is a tuning heuristic, not a speed guarantee.
-- Requests cancellation when a USB detach event is received.
+From the repository root, with Android SDK and Gradle 8.9 available:
 
-USB-A, USB-C, Mini-USB and Micro-USB are connector shapes, not transfer protocols. Android apps generally cannot reliably identify the physical plug/cable shape. Actual operation depends on the phone's USB host capability, adapter/cable data wiring, drive power and Android's document provider. USB 3.x descriptor reporting does not prove that the full USB 3 speed was negotiated.
+```bash
+gradle :app:assembleDebug
+```
 
+The expected debug APK location is:
 
-## USB compatibility policy
-USB connector types (USB-A, USB-C, Mini-USB and Micro-USB) are physical connection details, not separate transfer modes in this app. DriveBridge does not require connector identification, a reported USB version, or a visible USB device descriptor before allowing the user to browse/select a storage location. When Android exposes a drive through the system Storage Access Framework picker, the user can select it and transfer through the document provider. Optional diagnostics may show USB host/device descriptor information, but missing or unknown information is never treated as a transfer failure. USB 2/3 descriptor values are not treated as negotiated link speed.
+```text
+app/build/outputs/apk/debug/app-debug.apk
+```
+
+## Notes
+
+- The Android source tree remains in the conventional Gradle location under `app/src/main`.
+- Existing source files and project identity have been retained; this package reorganizes repository documentation and adds repository housekeeping.
+- No application feature or permission has been added as part of this folder-structure change.
