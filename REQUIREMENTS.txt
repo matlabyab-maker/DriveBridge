@@ -1,0 +1,60 @@
+DriveBridge — requirements ledger
+
+IMPLEMENTED IN INITIAL SOURCE
+- Standalone Android project, independent package/application ID.
+- SAF source and destination folder selection.
+- Persistable URI permission attempt.
+- Source folder listing and multi-selection.
+- Recursive folder copy and file streaming.
+- Progress by transferred bytes where file sizes are available.
+- Cooperative cancellation.
+- Non-destructive collision handling (automatic unique destination names).
+- Basic post-copy length comparison where providers expose lengths.
+
+IMPLEMENTED IN THIS UPDATE
+- Optional USB host feature declaration; devices without USB host support can still run the app.
+- USB attach/detach broadcast monitoring while the app is active.
+- USB device enumeration through Android UsbManager.
+- Best-effort display of USB device descriptor version and mass-storage interface presence.
+- Optional USB diagnostics panel; its visibility does not gate browsing or transfer.
+- Transfer uses a 1 MiB streaming buffer to reduce per-operation I/O overhead on external drives; it is independent of connector shape or reported USB descriptor, so missing USB metadata never blocks transfer.
+- On a folder-copy failure, already-copied children are preserved instead of attempting to delete the entire destination folder.
+- Cooperative cancellation is requested when Android reports USB device detachment.
+
+PARTIAL / NEEDS DEVICE TESTING
+- USB OTG and external HDD access: depends on Android device, USB power, filesystem and document provider.
+- FAT32/exFAT/NTFS: depends on system-level mount/provider support; no universal format guarantee.
+- Reconnection after cable/drive disconnect: errors are reported, but automatic reconnection/resume is not implemented.
+- Transfer speed: the stream buffer is deliberately independent of USB version metadata; negotiated bus speed and real throughput are not exposed reliably through SAF and must be measured on the target phone and drives.
+- File integrity: length comparison only; cryptographic checksum verification is not implemented.
+- Background transfer while app is closed: not implemented.
+
+NOT IMPLEMENTED YET
+- Automatic physical connector-shape identification (USB-A, USB-C, Mini-USB, Micro-USB): Android does not provide a dependable public API for identifying the cable/adapter plug shape. No connector type is required or enforced; all are handled through the normal Android storage picker when the phone, cable and adapter expose the drive.
+- Reliable negotiated USB link-speed measurement: USB descriptor version is not proof of negotiated speed or actual transfer throughput. This is diagnostic-only and never a transfer prerequisite.
+- Power-delivery/voltage/current measurement for the attached HDD: generally not available to ordinary Android apps; powered hubs may be needed. This is informational only and does not block the app from opening.
+- True resumable partial-file transfer. A failed individual file is currently removed rather than resumed; successfully copied sibling files are preserved.
+- USB device monitoring and automatic reconnect.
+- Dual-pane browsing.
+- Move operation (copy + verified delete).
+- ZIP create/extract/preview.
+- Storage usage analysis.
+- Project/source-code detection and recent-change indicators.
+- File preview, search, batch rename and duplicate detection.
+- Transfer queue and persistent operation history.
+
+RELEASE GATE
+Do not declare the project complete until tested on the user's Android phone with a real OTG adapter and external drive, including large files, nested folders, disconnect/reconnect, and destination verification.
+
+- Main screen has two compact tool rows; each tool button is 80dp wide x 45dp high.
+- Top tools: Copy/Transfer selected items, pale-red Delete, Tools, Search.
+- Bottom tools: Rename, New Folder, Up, Refresh.
+- Tools can hide/show the top and bottom tool rows independently or together.
+- Search supports the whole selected source tree or the current folder and its descendants.
+- Duplicate-name policy is configurable: safe automatic rename (default), replace, or skip.
+- Folder navigation: tap a folder to open; long-press an item to select it.
+
+- Version 0.4.0: added a folder navigation stack so entering folders and using Back keeps a consistent parent path during the current app session.
+- Version 0.4.0: current-folder search recursively searches the active folder and its descendants; global search scans from the selected source root. Search is bounded to depth 40 and 5,000 matches to avoid runaway scans.
+- Version 0.4.0: hidden-file visibility is configurable in Tools and applies to folder listings and search results.
+- Version 0.4.0: a Tools shortcut is available in the horizontally scrollable bottom toolbar, so the top toolbar can be hidden without losing access to toolbar visibility settings.
