@@ -1,0 +1,11 @@
+DriveBridge 0.4.4
+
+- Added Sort By controls: name, last-modified/creation-date fallback, size, file type, custom Tag, and Maker Tag.
+- Added Tag filters for folders, images, videos, audio, documents, maker-known/maker-unknown, recent/older date, Parts, and custom tags.
+- Added local per-item custom tags; supports Parts and maker:<name> conventions.
+- Added folder appearance customization: persistent background color and small icon/emoji per folder.
+- Folder color and icon are keyed by the SAF document URI and remain local to this app installation.
+- Creation date and manufacturer metadata are not reliably exposed by Android's generic Storage Access Framework. Date sorting/filtering therefore uses provider-reported lastModified; manufacturer grouping uses an explicitly assigned maker:<name> tag.
+- Existing transfer, reconnect, age grouping, list/grid, recent, favorites and category behavior retained.
+
+Build status: NOT VERIFIED. Android Gradle build and real-device tests have not been run.

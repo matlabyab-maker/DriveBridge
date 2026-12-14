@@ -1,0 +1,12 @@
+DriveBridge 0.4.14 — Android access manager and storage capacity
+
+- Added an Android Access Manager entry under Tools for Usage Access, Install Unknown Apps, Modify System Settings, and SAF storage selection.
+- Added system Settings intents for special permissions; Android still requires the user to grant each special access manually.
+- Added a 24-hour app-usage report using UsageStatsManager after Usage Access is granted.
+- Added selected APK installation handoff through Android's package installer, with an explicit unknown-apps permission check.
+- Added an optional system brightness control that checks Modify System Settings before writing SCREEN_BRIGHTNESS.
+- Added an internal-device storage capacity card showing total, used, and available bytes with a proportional teal/gray progress bar.
+- Refreshes internal storage capacity on startup and when the activity resumes.
+- Existing SAF tree grants remain the mechanism for browsing and writing user-selected internal/external storage and USB OTG locations.
+- USB host detection and attach/detach monitoring are retained.
+- Build and device verification are pending because Gradle/Android SDK are not available in the packaging environment.
