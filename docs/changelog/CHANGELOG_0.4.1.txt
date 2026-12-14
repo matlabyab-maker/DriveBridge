@@ -1,0 +1,23 @@
+DriveBridge 0.4.1 — source update
+
+Based on DriveBridge 0.4.0; existing project identity and features retained.
+
+Changes:
+- Added pale-pink surfaces and subtle brown-bordered toolbar button styling.
+- Added full-button pale-yellow pressed state.
+- Added list/grid view switching.
+- Added common file-type glyphs and cached raster-image thumbnails.
+- Added automatic waiting/retry when persisted SAF source or destination trees become unavailable during transfer.
+- USB detach no longer directly cancels the transfer; the transfer waits for storage recovery unless the user presses Stop.
+- Updated requirements ledger with implemented, partial and pending items.
+
+Not completed in this update:
+- Move operation with verify-before-delete.
+- Durable resumable partial-file transfer journal.
+- Non-image document/video covers.
+- Bundled multilingual fonts (3 MiB total limit).
+- ZIP tools, storage analysis, recent-file blinking marker and transfer history.
+
+Build status:
+- Not verified. This archive does not include gradlew/gradle-wrapper.jar, and a Gradle executable/Android SDK build environment was not available during this update.
+- Build and real-device OTG tests remain mandatory before release.
